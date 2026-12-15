@@ -244,7 +244,7 @@ Pull requests and pushes to `main` run CI. A `v*` tag releases the image
 (production `node_modules` included). Jenkins can run the same pipeline with Nexus and
 Harbor or ECR. See [docs/pipeline.md](docs/pipeline.md).
 
-[Runway](#runway) builds and deploys from `application.yaml` on its own; it does not use this pipeline.
+[Runway](#runway) uses a separate pipeline configured in the Runway project.
 
 ## Endpoints
 
@@ -570,15 +570,16 @@ replaced by `[REDACTED]` in every log record, as are URL credentials such as
 
 ## Runway
 
-[`application.yaml`](application.yaml) (`apiVersion: agent.opspresso.com/v1`,
-`kind: Application`) registers the app with Agent Runway:
+In a private repository, copy [`application.example.yaml`](application.example.yaml)
+to `application.yaml` at the repository root. Set `spec.repository` to your
+repository, `spec.name` to the Runway project slug and `spec.owner` to its
+owner's subject ID. Run `application_validate` on the completed file before
+committing it. Configure pipelines and resources in the Runway project.
 
-- `spec`: the Runway project name, repository `nalbam/sample-node`, owner and description.
-- `runtime`: listens on port `3000` with `/health` as its health check, is built
-  from `Dockerfile` with the repository root as context, and is tested in
-  `node:26-alpine` with `npm ci && npm test -- --runInBand`.
-- `environments`: `dev` and `prod` each declare a `cache` resource of class `valkey`,
-  which provides the `CACHE_VALKEY_*` settings.
+The app listens on port `3000` with a `/health` check. Runway uses the root
+`Dockerfile` and runs `npm ci && npm test` in `node:26`. Set `FAULT_RATE` in
+each stage before deployment. For Valkey on EKS, create a resource named
+`cache` in each stage to supply the `CACHE_VALKEY_*` settings.
 
 ## Environment
 

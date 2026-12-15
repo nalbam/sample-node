@@ -1,9 +1,9 @@
-apiVersion: agent.opspresso.com/v4
+apiVersion: agentops.clush.net/v4
 kind: Application
 spec:
-  name: "sample-node-11"
+  name: sample-node
   repository: "github.com/nalbam/sample-node"
-  owner: "dBT43yQ7DQIIIMlYbjiXsIr8tbuIgVJA"
+  owner: PROJECT_OWNER_SUBJECT
 runtime:
   port: 3000
   health: "/health"
